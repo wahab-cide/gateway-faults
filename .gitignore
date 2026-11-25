@@ -1,0 +1,5 @@
+/bin/
+/runs/*
+!/runs/.gitkeep
+*.log
+.DS_Store
