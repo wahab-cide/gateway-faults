@@ -1,0 +1,18 @@
+{
+  "name": "close-mid-stream",
+  "requests": 20,
+  "concurrency": 4,
+  "max_tokens": 32,
+  "faults": [
+    {
+      "match": {
+        "attempt": 1
+      },
+      "trigger": {
+        "after_tokens": 10
+      },
+      "action": "close_conn",
+      "repeat": true
+    }
+  ]
+}

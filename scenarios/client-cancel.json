@@ -1,0 +1,8 @@
+{
+  "name": "client-cancel",
+  "requests": 20,
+  "concurrency": 4,
+  "max_tokens": 400,
+  "cancel_after": 5,
+  "drain_ms": 2000
+}
