@@ -105,13 +105,13 @@ func campaign(gws []string, scs []harness.Scenario, reps, par int, out string) {
 	b, _ := json.MarshalIndent(rows, "", "  ")
 	os.WriteFile(filepath.Join(out, "campaign.json"), b, 0o644)
 
-	fmt.Printf("\n%-12s %-24s %-5s %-12s %-12s %-12s %s\n", "gateway", "scenario", "runs", "I1 viol/chk", "I3 viol/chk", "I4 viol/chk", "consistent")
+	fmt.Printf("\n%-12s %-24s %-5s %-12s %-12s %-12s %-12s %s\n", "gateway", "scenario", "runs", "I1 viol/chk", "I2 viol/chk", "I3 viol/chk", "I4 viol/chk", "consistent")
 	for _, r := range rows {
 		runs := fmt.Sprint(r.Runs)
 		if r.Failed > 0 {
 			runs = fmt.Sprintf("%d (%d err)", r.Runs, r.Failed)
 		}
-		fmt.Printf("%-12s %-24s %-5s %-12s %-12s %-12s %v\n", r.Gateway, r.Scenario, runs, ratio(r, "I1"), ratio(r, "I3"), ratio(r, "I4"), r.Consistent)
+		fmt.Printf("%-12s %-24s %-5s %-12s %-12s %-12s %-12s %v\n", r.Gateway, r.Scenario, runs, ratio(r, "I1"), ratio(r, "I2"), ratio(r, "I3"), ratio(r, "I4"), r.Consistent)
 	}
 	fmt.Println("results:", filepath.Join(out, "campaign.json"))
 }

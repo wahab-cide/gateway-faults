@@ -32,7 +32,7 @@ import (
 
 // Invariants returns the invariants implemented so far.
 func Invariants() []checker.Invariant {
-	return []checker.Invariant{checker.NoDupNoLoss{}, checker.CancelPropagates{Bound: 500 * time.Millisecond}, checker.ErrorsUsable{}}
+	return []checker.Invariant{checker.NoDupNoLoss{}, checker.UsageMatches{}, checker.CancelPropagates{Bound: 500 * time.Millisecond}, checker.ErrorsUsable{}}
 }
 
 // Meta is saved as run.json so a run can be identified and replayed.

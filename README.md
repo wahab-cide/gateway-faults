@@ -13,7 +13,7 @@ Invariants checked:
 - **I3** A client cancel reaches the backend within a time limit.
 - **I4** Error responses stay valid and are handled correctly by real client SDKs.
 
-I1 and I3 are implemented; I2 and I4 are next.
+All four are implemented. I4 runs the same requests through the official OpenAI Python SDK (`pip install openai`).
 
 ## How it works
 
@@ -46,10 +46,10 @@ Check the harness itself (a correct passthrough must pass, a buggy retrying gate
 
     bin/runner selftest
 
-Test LiteLLM (needs `pip install 'litellm[proxy]'`; the runner starts a fresh LiteLLM per run):
+Test a gateway (the runner starts a fresh instance per run; see `gateways/` for install notes):
 
     bin/runner run      -gateway litellm -scenario scenarios/close-mid-stream.json
-    bin/runner campaign -gateway litellm -scenarios scenarios -reps 3 -parallel 4
+    bin/runner campaign -gateway litellm,vllm-router -scenarios scenarios -reps 3 -parallel 4
     bin/runner replay   runs/litellm/<run-id>
 
 Each run writes `scenario.json`, `run.json`, the event logs, the gateway's config and log, and `report.json` to its own directory. A campaign also writes `campaign.json` with per-scenario totals and whether repetitions agreed.
