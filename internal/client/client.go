@@ -14,7 +14,6 @@ import (
 	"time"
 
 	"github.com/wahab-cide/gateway-faults/internal/event"
-	"github.com/wahab-cide/gateway-faults/internal/token"
 )
 
 // Config describes one load run.
@@ -78,7 +77,7 @@ func one(ctx context.Context, hc *http.Client, cfg Config, nonce string, ev *eve
 	defer cancel()
 	body, _ := json.Marshal(map[string]any{
 		"model":          cfg.Model,
-		"messages":       []any{map[string]any{"role": "user", "content": token.Prompt(nonce)}},
+		"messages":       []any{map[string]any{"role": "user", "content": event.Prompt(nonce)}},
 		"stream":         true,
 		"max_tokens":     cfg.MaxTokens,
 		"stream_options": map[string]any{"include_usage": true},

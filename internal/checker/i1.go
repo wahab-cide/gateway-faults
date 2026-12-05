@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"github.com/wahab-cide/gateway-faults/internal/event"
-	"github.com/wahab-cide/gateway-faults/internal/token"
 )
 
 // NoDupNoLoss is I1: the text a client receives never repeats or reorders a token
@@ -38,7 +37,7 @@ func (NoDupNoLoss) Check(nonce string, tl []event.Event) Verdict {
 			deltas = append(deltas, e)
 		}
 	}
-	toks := token.Parse(text.String())
+	toks := event.ParseTokens(text.String())
 
 	seen := map[int]int{}
 	last := -1

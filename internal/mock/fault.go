@@ -1,5 +1,5 @@
-// Package fault describes when and how the mock backend misbehaves.
-package fault
+// Fault rules: when and how the mock backend misbehaves.
+package mock
 
 import "sync"
 
@@ -50,28 +50,28 @@ func (r Rule) Matches(nonce string, attempt int) bool {
 // Immediate reports whether the rule fires before any response bytes.
 func (r Rule) Immediate() bool { return r.Trigger.AfterTokens == 0 && r.Trigger.AfterMS == 0 }
 
-// Set is a concurrency-safe list of armed rules.
-type Set struct {
+// FaultSet is a concurrency-safe list of armed rules.
+type FaultSet struct {
 	mu    sync.Mutex
 	rules []Rule
 }
 
 // Replace arms a new rule list.
-func (s *Set) Replace(rules []Rule) {
+func (s *FaultSet) Replace(rules []Rule) {
 	s.mu.Lock()
 	s.rules = append([]Rule(nil), rules...)
 	s.mu.Unlock()
 }
 
 // List returns the currently armed rules.
-func (s *Set) List() []Rule {
+func (s *FaultSet) List() []Rule {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return append([]Rule(nil), s.rules...)
 }
 
 // Take returns the first rule matching the request, consuming it unless it repeats.
-func (s *Set) Take(nonce string, attempt int) (Rule, bool) {
+func (s *FaultSet) Take(nonce string, attempt int) (Rule, bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	for i, r := range s.rules {

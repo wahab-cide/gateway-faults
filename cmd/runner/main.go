@@ -1,173 +1,179 @@
-// Command runner: Runs fault-injection campaigns and checks the invariants.
+// Command runner runs fault-injection experiments against LLM gateways.
 //
-//	runner selftest                  run built-in scenarios against in-process reference gateways
-//	runner run -scenario s.json ...  arm faults on a running mockbackend, drive a real gateway, check
-//	runner check -run ID f1.jsonl... check existing event logs
+//	runner run      -gateway litellm -scenario scenarios/close-mid-stream.json
+//	runner campaign -gateway litellm -scenarios scenarios -reps 3 -parallel 4
+//	runner replay   runs/litellm/<run-id>
+//	runner check    runs/litellm/<run-id>
+//	runner selftest
+//
+// Every run gets its own backend, taps and gateway instance on fresh ports and its own
+// directory under -out; campaigns run many such runs in parallel.
 package main
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"flag"
 	"fmt"
 	"log"
-	"net/http"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
-	"time"
 
-	"github.com/wahab-cide/gateway-faults/internal/client"
-	"github.com/wahab-cide/gateway-faults/internal/event"
 	"github.com/wahab-cide/gateway-faults/internal/harness"
-	"github.com/wahab-cide/gateway-faults/internal/refgw"
-	"github.com/wahab-cide/gateway-faults/internal/scenario"
 )
 
 func main() {
+	log.SetFlags(0)
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: runner selftest | run | check  (-h for flags)")
+		fmt.Fprintln(os.Stderr, "usage: runner run | campaign | replay | check | selftest  (-h for flags)")
 		os.Exit(2)
 	}
+	args := os.Args[2:]
 	switch os.Args[1] {
-	case "selftest":
-		selftest(os.Args[2:])
 	case "run":
-		runExternal(os.Args[2:])
+		runCmd(args)
+	case "campaign":
+		campaignCmd(args)
+	case "replay":
+		replayCmd(args)
 	case "check":
-		check(os.Args[2:])
+		checkCmd(args)
+	case "selftest":
+		selftestCmd(args)
 	default:
 		log.Fatalf("unknown command %q", os.Args[1])
 	}
 }
 
-func stamp() string { return time.Now().Format("20060102-150405") }
+func runCmd(args []string) {
+	fs := flag.NewFlagSet("run", flag.ExitOnError)
+	gw := fs.String("gateway", "litellm", "gateway: "+strings.Join(harness.GatewayNames, ", "))
+	path := fs.String("scenario", "", "scenario JSON file")
+	out := fs.String("out", "runs", "output directory")
+	fs.Parse(args)
+	sc, err := harness.LoadScenario(*path)
+	if err != nil {
+		log.Fatal(err)
+	}
+	r, err := harness.Run(context.Background(), filepath.Join(*out, *gw), *gw, sc)
+	if err != nil {
+		log.Fatal(err)
+	}
+	printReport(r)
+}
 
-func selftest(args []string) {
-	fs := flag.NewFlagSet("selftest", flag.ExitOnError)
+func campaignCmd(args []string) {
+	fs := flag.NewFlagSet("campaign", flag.ExitOnError)
+	gws := fs.String("gateway", "litellm", "comma-separated gateways")
+	dir := fs.String("scenarios", "scenarios", "directory of scenario JSON files")
+	reps := fs.Int("reps", 3, "repetitions per scenario")
+	par := fs.Int("parallel", 4, "runs at once")
 	out := fs.String("out", "runs", "output directory")
 	fs.Parse(args)
 
-	gws := []struct {
-		name string
-		f    harness.GatewayFunc
-	}{
-		{"passthrough", refgw.Passthrough},
-		{"naive-retry", func(u string) (http.Handler, error) { return refgw.NaiveRetry(u, 2), nil }},
+	scs, err := loadDir(*dir)
+	if err != nil {
+		log.Fatal(err)
 	}
-	root := filepath.Join(*out, "selftest-"+stamp())
-	fmt.Printf("%-14s %-24s %s\n", "gateway", "scenario", "I1 (viol/checked)   I5 (viol/checked)")
-	for _, g := range gws {
-		for _, sc := range scenario.Builtin() {
-			r, err := harness.RunInProcess(context.Background(), filepath.Join(root, g.name, sc.Name), g.name, g.f, sc)
-			if err != nil {
-				log.Fatal(err)
-			}
-			fmt.Printf("%-14s %-24s %-19s %s\n", g.name, sc.Name, ratio(r, "I1"), ratio(r, "I5"))
-		}
-	}
-	fmt.Println("reports:", root)
+	campaign(strings.Split(*gws, ","), scs, *reps, *par, filepath.Join(*out, "campaign-"+harness.Stamp()))
 }
 
-func ratio(r harness.Report, inv string) string {
-	s := r.Summary[inv]
-	if s.Checked == 0 {
+func selftestCmd(args []string) {
+	fs := flag.NewFlagSet("selftest", flag.ExitOnError)
+	reps := fs.Int("reps", 2, "repetitions per scenario")
+	par := fs.Int("parallel", 8, "runs at once")
+	out := fs.String("out", "runs", "output directory")
+	fs.Parse(args)
+	campaign([]string{"passthrough", "naive-retry"}, harness.BuiltinScenarios(), *reps, *par, filepath.Join(*out, "selftest-"+harness.Stamp()))
+}
+
+func campaign(gws []string, scs []harness.Scenario, reps, par int, out string) {
+	jobs := harness.Jobs(gws, scs, reps)
+	log.Printf("%d runs (%d gateways × %d scenarios × %d reps), %d at a time → %s", len(jobs), len(gws), len(scs), reps, par, out)
+	n := 0
+	res := harness.Campaign(context.Background(), out, jobs, par, func(r harness.Result) {
+		n++
+		status := "ok"
+		if r.Err != nil {
+			status = "ERROR: " + r.Err.Error()
+		}
+		log.Printf("[%d/%d] %s %s #%d %s", n, len(jobs), r.Job.Gateway, r.Job.Scenario.Name, r.Job.Rep, status)
+	})
+	rows := harness.Summarize(res)
+	b, _ := json.MarshalIndent(rows, "", "  ")
+	os.WriteFile(filepath.Join(out, "campaign.json"), b, 0o644)
+
+	fmt.Printf("\n%-12s %-24s %-5s %-12s %-12s %s\n", "gateway", "scenario", "runs", "I1 viol/chk", "I3 viol/chk", "consistent")
+	for _, r := range rows {
+		runs := fmt.Sprint(r.Runs)
+		if r.Failed > 0 {
+			runs = fmt.Sprintf("%d (%d err)", r.Runs, r.Failed)
+		}
+		fmt.Printf("%-12s %-24s %-5s %-12s %-12s %v\n", r.Gateway, r.Scenario, runs, ratio(r, "I1"), ratio(r, "I3"), r.Consistent)
+	}
+	fmt.Println("results:", filepath.Join(out, "campaign.json"))
+}
+
+func ratio(r harness.Row, inv string) string {
+	if r.Checked[inv] == 0 {
 		return "-"
 	}
-	return fmt.Sprintf("%d/%d", s.Violations, s.Checked)
+	return fmt.Sprintf("%d/%d", r.Violations[inv], r.Checked[inv])
 }
 
-func runExternal(args []string) {
-	fs := flag.NewFlagSet("run", flag.ExitOnError)
-	scPath := fs.String("scenario", "", "scenario JSON file")
-	backend := fs.String("backend", "http://127.0.0.1:9000", "mockbackend base URL (for /admin)")
-	target := fs.String("target", "http://127.0.0.1:9100/v1/chat/completions", "URL the clients call (tapA in front of the gateway)")
-	model := fs.String("model", "mock", "model name the gateway routes on")
-	gw := fs.String("gateway", "unknown", "gateway name for the report")
-	logs := fs.String("events", "backend.jsonl,tapB.jsonl,tapA.jsonl", "comma-separated event logs written by the other processes")
-	out := fs.String("out", "runs", "output directory")
-	var hdr string
-	fs.StringVar(&hdr, "H", "", "extra header 'Name: value'")
-	fs.Parse(args)
-
-	sc, err := scenario.Load(*scPath)
+func replayCmd(args []string) {
+	if len(args) != 1 {
+		log.Fatal("usage: runner replay <run-dir>")
+	}
+	r, err := harness.Replay(context.Background(), args[0])
 	if err != nil {
 		log.Fatal(err)
 	}
-	runID := fmt.Sprintf("%s-%d", sc.Name, time.Now().Unix())
-	dir := filepath.Join(*out, *gw, runID)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		log.Fatal(err)
-	}
-	if err := post(*backend+"/admin/reset", nil); err != nil {
-		log.Fatal("reset backend: ", err)
-	}
-	if err := post(*backend+"/admin/faults", sc.Faults); err != nil {
-		log.Fatal("arm faults: ", err)
-	}
-
-	ev, err := event.Open(filepath.Join(dir, "client.jsonl"), "client")
-	if err != nil {
-		log.Fatal(err)
-	}
-	hs := map[string]string{}
-	if k, v, ok := strings.Cut(hdr, ":"); ok {
-		hs[strings.TrimSpace(k)] = strings.TrimSpace(v)
-	}
-	client.Run(context.Background(), client.Config{
-		URL: *target, Model: *model, RunID: runID, Requests: sc.Requests, Concurrency: sc.Concurrency,
-		MaxTokens: sc.MaxTokens, Timeout: sc.Timeout(), CancelAfter: sc.CancelAfter, Headers: hs,
-	}, ev)
-	ev.Close()
-	time.Sleep(sc.Drain())
-	_ = post(*backend+"/admin/faults", []any{})
-
-	files := append(strings.Split(*logs, ","), filepath.Join(dir, "client.jsonl"))
-	r, err := harness.Check(dir, runID, sc.Name, *gw, files)
-	if err != nil {
-		log.Fatal(err)
-	}
-	report(r)
+	printReport(r)
 }
 
-func check(args []string) {
-	fs := flag.NewFlagSet("check", flag.ExitOnError)
-	run := fs.String("run", "", "run id (nonce prefix) to check; empty = all")
-	out := fs.String("out", ".", "where to write report.json")
-	fs.Parse(args)
-	r, err := harness.Check(*out, *run, *run, "", fs.Args())
+func checkCmd(args []string) {
+	if len(args) != 1 {
+		log.Fatal("usage: runner check <run-dir>")
+	}
+	r, err := harness.Check(args[0])
 	if err != nil {
 		log.Fatal(err)
 	}
-	report(r)
+	printReport(r)
 }
 
-func report(r harness.Report) {
-	for inv, s := range r.Summary {
-		fmt.Printf("%s: %d violations / %d checked (%d skipped)\n", inv, s.Violations, s.Checked, s.Skipped)
+func printReport(r harness.Report) {
+	fmt.Printf("%s on %s %s → %s\n", r.Meta.Scenario, r.Meta.Gateway, r.Meta.GatewayVersion, r.Dir)
+	for _, inv := range []string{"I1", "I2", "I3", "I4"} {
+		if s, ok := r.Summary[inv]; ok {
+			fmt.Printf("  %s: %d violations / %d checked (%d skipped)\n", inv, s.Violations, s.Checked, s.Skipped)
+		}
 	}
 	for i, v := range r.Violations() {
 		if i == 10 {
-			fmt.Printf("... see %s/report.json\n", r.Dir)
+			fmt.Println("  ... see report.json")
 			break
 		}
 		fmt.Printf("  %s %s: %s\n", v.Invariant, v.Nonce, v.Reason)
 	}
 }
 
-func post(url string, v any) error {
-	var body bytes.Buffer
-	if v != nil {
-		json.NewEncoder(&body).Encode(v)
-	}
-	resp, err := http.Post(url, "application/json", &body)
+func loadDir(dir string) ([]harness.Scenario, error) {
+	paths, err := filepath.Glob(filepath.Join(dir, "*.json"))
 	if err != nil {
-		return err
+		return nil, err
 	}
-	resp.Body.Close()
-	if resp.StatusCode >= 300 {
-		return fmt.Errorf("%s: %s", url, resp.Status)
+	sort.Strings(paths)
+	var out []harness.Scenario
+	for _, p := range paths {
+		s, err := harness.LoadScenario(p)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", p, err)
+		}
+		out = append(out, s)
 	}
-	return nil
+	return out, nil
 }

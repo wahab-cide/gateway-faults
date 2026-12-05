@@ -4,7 +4,6 @@ import (
 	"testing"
 
 	"github.com/wahab-cide/gateway-faults/internal/event"
-	"github.com/wahab-cide/gateway-faults/internal/token"
 )
 
 func timeline(nonce string, maxTokens int, deltas []string, done map[string]any) []event.Event {
@@ -25,7 +24,7 @@ var success = map[string]any{"saw_done": true, "finish_reason": "length", "err":
 func toks(nonce string, attempt int, idx ...int) string {
 	s := ""
 	for _, i := range idx {
-		s += token.Format(nonce, attempt, i)
+		s += event.FormatToken(nonce, attempt, i)
 	}
 	return s
 }

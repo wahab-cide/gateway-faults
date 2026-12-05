@@ -15,13 +15,11 @@ import (
 	"time"
 
 	"github.com/wahab-cide/gateway-faults/internal/event"
-	"github.com/wahab-cide/gateway-faults/internal/fault"
-	"github.com/wahab-cide/gateway-faults/internal/token"
 )
 
 // Server is the mock backend.
 type Server struct {
-	Faults        fault.Set
+	Faults        FaultSet
 	TokenDelay    time.Duration // pause between tokens
 	DefaultTokens int           // used when the request has no max_tokens
 	StallLimit    time.Duration // longest a stall holds the connection
@@ -53,7 +51,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) })
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) })
 	mux.HandleFunc("POST /admin/faults", func(w http.ResponseWriter, r *http.Request) {
-		var rules []fault.Rule
+		var rules []Rule
 		if err := json.NewDecoder(r.Body).Decode(&rules); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
@@ -116,7 +114,7 @@ func (s *Server) chat(w http.ResponseWriter, r *http.Request) {
 	if n <= 0 {
 		n = s.DefaultTokens
 	}
-	nonce, attempt := s.nextAttempt(token.NonceFrom(body))
+	nonce, attempt := s.nextAttempt(event.NonceFrom(body))
 	rule, armed := s.Faults.Take(nonce, attempt)
 
 	start := map[string]any{"max_tokens": n, "stream": req.Stream, "prompt_bytes": len(body)}
@@ -186,7 +184,7 @@ func (st *stream) raw(s string) error {
 	return nil
 }
 
-func (st *stream) stream(n int, armed bool, rule fault.Rule, includeUsage bool, prompt int) {
+func (st *stream) stream(n int, armed bool, rule Rule, includeUsage bool, prompt int) {
 	begin := time.Now()
 	if err := st.send(st.chunk(map[string]any{"role": "assistant", "content": ""}, nil, nil)); err != nil {
 		return
@@ -204,7 +202,7 @@ func (st *stream) stream(n int, armed bool, rule fault.Rule, includeUsage bool, 
 			return
 		default:
 		}
-		text := token.Format(st.nonce, st.attempt, i)
+		text := event.FormatToken(st.nonce, st.attempt, i)
 		if err := st.send(st.chunk(map[string]any{"content": text}, nil, nil)); err != nil {
 			st.s.ev.Emit(st.nonce, st.attempt, "abort_recv", map[string]any{"after_tokens": i, "err": err.Error()})
 			return
@@ -223,7 +221,7 @@ func (st *stream) stream(n int, armed bool, rule fault.Rule, includeUsage bool, 
 	st.s.ev.Emit(st.nonce, st.attempt, "done", map[string]any{"completion_tokens": n, "prompt_tokens": prompt})
 }
 
-func (st *stream) due(rule fault.Rule, sent int, begin time.Time) bool {
+func (st *stream) due(rule Rule, sent int, begin time.Time) bool {
 	if rule.Trigger.AfterTokens > 0 && sent >= rule.Trigger.AfterTokens {
 		return true
 	}
@@ -234,13 +232,13 @@ func (st *stream) due(rule fault.Rule, sent int, begin time.Time) bool {
 }
 
 // fire performs the fault; it reports whether the response is over.
-func (st *stream) fire(a fault.Action, sent int) bool {
+func (st *stream) fire(a Action, sent int) bool {
 	st.s.ev.Emit(st.nonce, st.attempt, "fault_fired", map[string]any{"action": string(a), "after_tokens": sent})
 	switch a {
-	case fault.CloseConn, fault.ResetConn:
-		st.kill(a == fault.ResetConn)
+	case CloseConn, ResetConn:
+		st.kill(a == ResetConn)
 		return true
-	case fault.Stall:
+	case Stall:
 		select {
 		case <-st.r.Context().Done():
 			st.s.ev.Emit(st.nonce, st.attempt, "abort_recv", map[string]any{"after_tokens": sent, "during": "stall"})
@@ -248,9 +246,9 @@ func (st *stream) fire(a fault.Action, sent int) bool {
 			st.kill(false)
 		}
 		return true
-	case fault.Status502, fault.Status429:
+	case Status502, Status429:
 		code, typ := http.StatusBadGateway, "server_error"
-		if a == fault.Status429 {
+		if a == Status429 {
 			code, typ = http.StatusTooManyRequests, "rate_limit_error"
 		}
 		e := map[string]any{"error": map[string]any{"message": "injected " + string(a), "type": typ, "code": code}}
@@ -265,7 +263,7 @@ func (st *stream) fire(a fault.Action, sent int) bool {
 		}
 		_ = st.send(e)
 		return true
-	case fault.MalformedChunk:
+	case MalformedChunk:
 		_ = st.raw(`data: {"id":"` + st.id() + `","choices":[{"delta":{"content":` + "\n\n")
 		return false
 	}
@@ -289,10 +287,10 @@ func (st *stream) kill(reset bool) {
 	_ = conn.Close()
 }
 
-func (st *stream) whole(n int, armed bool, rule fault.Rule) {
+func (st *stream) whole(n int, armed bool, rule Rule) {
 	var b strings.Builder
 	for i := 0; i < n; i++ {
-		b.WriteString(token.Format(st.nonce, st.attempt, i))
+		b.WriteString(event.FormatToken(st.nonce, st.attempt, i))
 	}
 	if armed {
 		st.fire(rule.Action, 0)

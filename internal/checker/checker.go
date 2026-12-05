@@ -1,4 +1,4 @@
-// Package checker evaluates the six invariants over a run's merged event timelines.
+// Package checker evaluates the four invariants over a run's merged event timelines.
 package checker
 
 import (
@@ -9,7 +9,7 @@ import (
 
 // Verdict is the result of one invariant for one request.
 type Verdict struct {
-	Invariant string        `json:"invariant"` // I1..I6
+	Invariant string        `json:"invariant"` // I1..I4
 	Nonce     string        `json:"nonce"`
 	Holds     bool          `json:"holds"`
 	Skipped   bool          `json:"skipped,omitempty"` // invariant does not apply to this request

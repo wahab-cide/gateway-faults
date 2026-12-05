@@ -14,7 +14,6 @@ import (
 	"time"
 
 	"github.com/wahab-cide/gateway-faults/internal/event"
-	"github.com/wahab-cide/gateway-faults/internal/fault"
 	"github.com/wahab-cide/gateway-faults/internal/mock"
 )
 
@@ -38,7 +37,7 @@ func main() {
 		if err != nil {
 			log.Fatal(err)
 		}
-		var rules []fault.Rule
+		var rules []mock.Rule
 		if err := json.Unmarshal(b, &rules); err != nil {
 			log.Fatal(err)
 		}

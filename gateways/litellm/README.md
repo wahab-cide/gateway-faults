@@ -1,8 +1,9 @@
 # LiteLLM
 
-    pip install 'litellm[proxy]'
-    litellm --config gateways/litellm/config.yaml --port 4000
-    AUTH=sk-test scripts/local.sh litellm scenarios/close-mid-stream.json
+The runner generates a LiteLLM config for every run (pointed at that run's tapB) and starts
+`litellm` on a free port. Install it first:
 
-`num_retries: 2` turns on LiteLLM's retry path, which is the path I1 targets. Run each
-scenario with retries on and off.
+    pip install 'litellm[proxy]'
+
+Set `LITELLM_BIN` to use a different binary and `LITELLM_RETRIES` to change `num_retries`
+(default 2), e.g. `LITELLM_RETRIES=0 bin/runner campaign -gateway litellm`.

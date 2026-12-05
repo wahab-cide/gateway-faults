@@ -1,10 +1,10 @@
-// Package refgw contains tiny reference gateways used to validate the harness itself.
+// Reference gateways used to validate the harness itself.
 //
 // Passthrough forwards a stream and lets failures reach the client. NaiveRetry
 // reproduces a common bug: on a mid-stream upstream failure it silently re-sends the
 // request and keeps streaming, so the client receives the replayed prefix twice.
 // The checker must pass the first and flag the second.
-package refgw
+package harness
 
 import (
 	"bufio"

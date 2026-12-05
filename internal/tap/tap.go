@@ -16,7 +16,6 @@ import (
 	"sync"
 
 	"github.com/wahab-cide/gateway-faults/internal/event"
-	"github.com/wahab-cide/gateway-faults/internal/token"
 )
 
 type ctxKey struct{}
@@ -51,7 +50,7 @@ func New(upstream string, ev *event.Writer) (http.Handler, error) {
 		if r.Body != nil {
 			body, _ := io.ReadAll(r.Body)
 			r.Body = io.NopCloser(bytes.NewReader(body))
-			nonce = token.NonceFrom(body)
+			nonce = event.NonceFrom(body)
 		}
 		ev.Emit(nonce, 0, "req_start", map[string]any{"method": r.Method, "path": r.URL.Path})
 		go func() {
