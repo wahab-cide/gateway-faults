@@ -2,19 +2,19 @@
 
 ## What We Have Done
 
-We built the core test system in Go. A mock backend stands in for [vLLM](https://github.com/vllm-project/vllm): it serves the [OpenAI streaming API](https://docs.vllm.ai/en/stable/serving/online_serving/openai_compatible_server/), streams labeled tokens (request, attempt and position), and fails on command by closing or resetting the connection, stalling, returning a 502 or 429, or sending a malformed chunk. Recording proxies sit on both sides of the gateway and log every message. A load generator runs many streaming clients at once and can cancel mid-stream. A checker merges the logs for each request and checks rules 1 (no duplicated or lost output) and 3 (cancellations reach the backend in time). Each run starts its own gateway, backend and recording proxies on fresh ports and saves its own logs, so runs never share state: we run many in parallel and can replay any run with the same faults.
+We built the test system in Go. A mock backend stands in for [vLLM](https://github.com/vllm-project/vllm): it serves the [OpenAI streaming API](https://docs.vllm.ai/en/stable/serving/online_serving/openai_compatible_server/), streams labeled tokens (request, attempt and position), and fails on command by closing or resetting the connection, stalling, returning a 502 or 429, or sending a malformed chunk. Recording proxies sit on both sides of the gateway and log every message. Streaming clients run many requests at once, and a second set of clients uses the official [OpenAI Python SDK](https://github.com/openai/openai-python) to see what a real application sees. A checker merges the logs for each request and checks all four rules. Each run starts its own gateway, backend and recording proxies on fresh ports and saves its own logs, so we run many in parallel and can replay any run with the same faults.
 
-To make sure the checker is right, we test it against two small gateways we wrote: a plain proxy, which must pass, and a gateway that blindly retries mid-stream failures, which must fail. The plain proxy passes every scenario, and the retrying gateway fails rule 1 on every request where a stream breaks.
+To make sure the checker is right, we test it against two small gateways we wrote: a plain proxy and a gateway that blindly retries mid-stream failures. The checker flags exactly what it should: the retrying gateway duplicates output (rule 1) and under-reports usage (rule 2), and the plain proxy passes a malformed chunk through to the SDK, which crashes (rule 4).
 
-We then ran six scenarios, twice each and four runs at a time, against [LiteLLM](https://github.com/BerriAI/litellm) 1.112.0 with retries on. LiteLLM retries a 502 that arrives before any output, and the client gets a complete stream. When a stream breaks mid-way, LiteLLM does not retry; it sends an error message and then the normal end-of-stream marker. When the backend stalls, LiteLLM gives up after its stream timeout, sends an error message and closes the backend connection. Cancellations reached the backend in time. Repeated runs gave the same results, and we found no violations of rules 1 or 3.
+We ran eight scenarios, five times each and six runs at a time, against [LiteLLM](https://github.com/BerriAI/litellm) 1.112.0 and [vLLM Router](https://github.com/vllm-project/router) 0.1.17. Both retry a 502 or 429 that arrives before any output, and both forward cancellations, though LiteLLM takes a median of 173 ms against vLLM Router's 11 ms. They differ on everything else. When a stream breaks mid-way, LiteLLM sends an error message the SDK reports as an API error, while vLLM Router drops the connection. When the backend stalls, LiteLLM times out after 10 seconds and vLLM Router waits until the client gives up. When the backend sends a malformed chunk, LiteLLM turns it into an error, but vLLM Router forwards it and the SDK crashes with a JSON parsing error, which breaks rule 4 on every request. Repeated runs gave the same results, except one LiteLLM cancellation that took 521 ms, just over our 500 ms limit.
 
 ## What We Have Left
 
-Rule 2 (reported token usage matches tokens produced) and rule 4 (error messages stay readable and retryable for real clients), including whether the official [OpenAI Python SDK](https://github.com/openai/openai-python) treats LiteLLM's error-then-end-of-stream as a failure or a success. Testing [vLLM Router](https://github.com/vllm-project/router). Repeated runs of each scenario, a results table and the written report.
+The written report and slides.
 
 ## Trouble
 
-So far LiteLLM handles the failures we injected safely, so our results may describe how gateways behave rather than list bugs. Rule 2 needs each gateway's own usage records, which every gateway exposes differently.
+Neither gateway retries a stream that breaks mid-way, so rules 1 and 2 never see a retry after output has started. Both gateways also send no usage when a stream fails, so the client is never told about tokens the backend already generated, and we cannot check LiteLLM's internal spend records without running it with a database.
 
 ## Scope Changes
 
@@ -22,4 +22,4 @@ No. The project matches our proposal: two gateways (LiteLLM and vLLM Router) and
 
 ## Evaluation
 
-For each gateway and scenario, we will report how many requests break each rule out of the requests checked, repeated across runs to see whether results are consistent. We will also report the checker's own accuracy on the two reference gateways, and describe each gateway's behavior on mid-stream failures, early errors and cancellations.
+For each gateway and scenario, we report how many requests break each rule out of the requests checked, repeated across runs to see whether results are consistent. We also report the checker's results on the two reference gateways, and compare how the two gateways behave on mid-stream failures, early errors, stalls, malformed responses and cancellations.
