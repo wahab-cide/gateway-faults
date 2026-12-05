@@ -17,6 +17,7 @@ type Scenario struct {
 	Concurrency int         `json:"concurrency"`
 	MaxTokens   int         `json:"max_tokens"`
 	CancelAfter int         `json:"cancel_after,omitempty"` // client cancels after this many deltas
+	SDKRequests int         `json:"sdk_requests,omitempty"` // requests sent through the OpenAI Python SDK for I4 (default: requests)
 	TimeoutMS   int         `json:"timeout_ms,omitempty"`
 	DrainMS     int         `json:"drain_ms,omitempty"` // wait after load before collecting logs
 }

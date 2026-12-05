@@ -1,0 +1,16 @@
+{
+  "name": "malformed-chunk",
+  "requests": 20,
+  "concurrency": 4,
+  "max_tokens": 32,
+  "faults": [
+    {
+      "match": {},
+      "trigger": {
+        "after_tokens": 10
+      },
+      "action": "malformed_chunk",
+      "repeat": true
+    }
+  ]
+}

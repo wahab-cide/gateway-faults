@@ -11,13 +11,16 @@ package harness
 import (
 	"context"
 	"crypto/rand"
+	_ "embed"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"net"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/wahab-cide/gateway-faults/internal/checker"
@@ -29,7 +32,7 @@ import (
 
 // Invariants returns the invariants implemented so far.
 func Invariants() []checker.Invariant {
-	return []checker.Invariant{checker.NoDupNoLoss{}, checker.CancelPropagates{Bound: 500 * time.Millisecond}}
+	return []checker.Invariant{checker.NoDupNoLoss{}, checker.CancelPropagates{Bound: 500 * time.Millisecond}, checker.ErrorsUsable{}}
 }
 
 // Meta is saved as run.json so a run can be identified and replayed.
@@ -38,6 +41,7 @@ type Meta struct {
 	Scenario       string    `json:"scenario"`
 	Gateway        string    `json:"gateway"`
 	GatewayVersion string    `json:"gateway_version"`
+	SDK            string    `json:"sdk"` // OpenAI SDK used for I4, or why it was skipped
 	ReplayOf       string    `json:"replay_of,omitempty"`
 	Started        time.Time `json:"started"`
 	Finished       time.Time `json:"finished"`
@@ -164,12 +168,53 @@ func run(ctx context.Context, outDir, gatewayName string, sc Scenario, replayOf 
 		Requests: sc.Requests, Concurrency: sc.Concurrency, MaxTokens: sc.MaxTokens,
 		Timeout: sc.Timeout(), CancelAfter: sc.CancelAfter,
 	}, writers["client"])
+	m.SDK = runSDK(ctx, dir, taURL, model, headers, m.RunID+"-sdk", sc)
 	time.Sleep(sc.Drain())
 
 	if snap, _ := gw.Snapshot(ctx); snap != nil {
 		writeJSON(filepath.Join(dir, "gateway_snapshot.json"), snap)
 	}
-	return check(dir, m.RunID, files(dir, "backend", "tapB", "tapA", "client"))
+	return check(dir, m.RunID, files(dir, "backend", "tapB", "tapA", "client", "sdk"))
+}
+
+//go:embed sdkclient.py
+var sdkClient []byte
+
+// runSDK drives the same scenario through the official OpenAI Python SDK (for I4).
+// Set GF_PYTHON to choose the interpreter; the SDK must be installed (pip install openai).
+func runSDK(ctx context.Context, dir, baseURL, model string, headers map[string]string, runID string, sc Scenario) string {
+	py := os.Getenv("GF_PYTHON")
+	if py == "" {
+		py = "python3"
+	}
+	ver, err := exec.Command(py, "-c", "import openai; print(openai.__version__)").Output()
+	if err != nil {
+		return "skipped: python with the openai package not found"
+	}
+	script := filepath.Join(dir, "sdkclient.py")
+	if err := os.WriteFile(script, sdkClient, 0o644); err != nil {
+		return "skipped: " + err.Error()
+	}
+	key := strings.TrimPrefix(headers["Authorization"], "Bearer ")
+	if key == "" {
+		key = "none"
+	}
+	n := sc.SDKRequests
+	if n == 0 {
+		n = sc.Requests
+	}
+	waves := (n + sc.Concurrency - 1) / max(sc.Concurrency, 1)
+	ctx, cancel := context.WithTimeout(ctx, time.Duration(waves+1)*sc.Timeout()+30*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, py, script, "--base-url", baseURL+"/v1", "--api-key", key, "--model", model,
+		"--run", runID, "--n", fmt.Sprint(n), "--concurrency", fmt.Sprint(max(sc.Concurrency, 1)),
+		"--max-tokens", fmt.Sprint(sc.MaxTokens), "--timeout", fmt.Sprint(sc.Timeout().Seconds()),
+		"--out", filepath.Join(dir, "sdk.jsonl"))
+	if out, err := cmd.CombinedOutput(); err != nil {
+		os.WriteFile(filepath.Join(dir, "sdk.log"), out, 0o644)
+		return "failed: " + err.Error()
+	}
+	return "openai-python " + strings.TrimSpace(string(ver))
 }
 
 // Check re-evaluates the invariants over a finished run directory.
@@ -180,7 +225,7 @@ func Check(runDir string) (Report, error) {
 		return Report{}, err
 	}
 	json.Unmarshal(b, &m)
-	r, err := check(runDir, m.RunID, files(runDir, "backend", "tapB", "tapA", "client"))
+	r, err := check(runDir, m.RunID, files(runDir, "backend", "tapB", "tapA", "client", "sdk"))
 	r.Meta = m
 	return r, err
 }

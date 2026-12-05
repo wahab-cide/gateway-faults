@@ -71,6 +71,9 @@ func ReadFiles(paths ...string) ([]Event, error) {
 	var out []Event
 	for _, p := range paths {
 		f, err := os.Open(p)
+		if os.IsNotExist(err) {
+			continue // a component that never ran (e.g. no SDK installed)
+		}
 		if err != nil {
 			return nil, err
 		}
