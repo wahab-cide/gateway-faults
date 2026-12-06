@@ -1,0 +1,76 @@
+title = "Fault Injection Testing of LLM Gateways"
+
+# 0 = off, 1 = once, 1.5 = some, 2 = all animations loop
+loopingLevel = 2
+
+resolution = [1920, 1080]
+skip_reversing = true
+
+# PRESENTATION ORDER
+[[slides]]
+file = "scenes/title.py"
+scene = "TitleSlide"
+
+[[slides]]
+file = "scenes/overview.py"
+scene = "OverviewSlide"
+
+[[slides]]
+file = "scenes/background.py"
+scene = "BackgroundSlide"
+
+[[slides]]
+file = "scenes/motivation.py"
+scene = "MotivationSlide"
+
+[[slides]]
+file = "scenes/rules.py"
+scene = "RulesSlide"
+
+[[slides]]
+file = "scenes/architecture.py"
+scene = "ArchitectureSlide"
+
+[[slides]]
+file = "scenes/logs.py"
+scene = "LogsSlide"
+
+[[slides]]
+file = "scenes/isolation.py"
+scene = "IsolationSlide"
+
+[[slides]]
+file = "scenes/tokens.py"
+scene = "TokensSlide"
+
+[[slides]]
+file = "scenes/implementation.py"
+scene = "ImplementationSlide"
+
+[[slides]]
+file = "scenes/results.py"
+scene = "ResultsSlide"
+
+[[slides]]
+file = "scenes/malformed.py"
+scene = "MalformedSlide"
+
+[[slides]]
+file = "scenes/cancel.py"
+scene = "CancelSlide"
+
+[[slides]]
+file = "scenes/findings.py"
+scene = "FindingsSlide"
+
+[[slides]]
+file = "scenes/fixes.py"
+scene = "FixesSlide"
+
+[[slides]]
+file = "scenes/next.py"
+scene = "NextSlide"
+
+[[slides]]
+file = "scenes/thanks.py"
+scene = "ThanksSlide"
