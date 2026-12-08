@@ -6,16 +6,18 @@ LLM gateways ([LiteLLM](https://github.com/BerriAI/litellm), [Envoy AI Gateway](
 
 ## Related Work
 
-[FailureAtlas](https://arxiv.org/abs/2607.17525) lists only five gateway failures, mostly from issue trackers. [ContinuityBench](https://arxiv.org/abs/2607.15899) tests failover but only on its own proxies, and skips streaming, token accounting and cancellation. No one has tested real gateways against a clear specification of correct behavior.
+[FailureAtlas](https://arxiv.org/abs/2607.17525) lists only five gateway failures, mostly from issue trackers. [ContinuityBench](https://arxiv.org/abs/2607.15899) tests failover but only on its own proxies, and skips streaming, token accounting and cancellation. No one has written a clear specification of correct behavior, or tested real gateways against one.
 
 ## Approach
 
-We will test unmodified gateways as black boxes. A Go mock backend stands in for [vLLM](https://github.com/vllm-project/vllm): it serves the same [API](https://docs.vllm.ai/en/stable/serving/online_serving/openai_compatible_server/), fails on command and streams labeled tokens, so duplicated or missing tokens are easy to spot. We record every message on both sides of the gateway, and a Go checker checks the results against four rules:
+We will write a specification of how a gateway must behave when errors occur, and test unmodified gateways against it as black boxes. A Go mock backend stands in for [vLLM](https://github.com/vllm-project/vllm): it serves the same [API](https://docs.vllm.ai/en/stable/serving/online_serving/openai_compatible_server/), fails on command and streams labeled tokens, so duplicated or missing tokens are easy to spot. We record every message on both sides of the gateway, and a Go checker checks the results against the specification's four rules:
 
 1. No output is duplicated or lost after a mid-stream failure.
 2. Reported token usage matches the tokens actually produced.
 3. Cancellations reach the engine within a time limit.
 4. Error messages stay readable and retryable for real clients.
+
+We will also model the retry rules in TLA+ and check them with the TLC model checker.
 
 ## Design Goals
 
@@ -23,4 +25,4 @@ The test system is designed for reproducibility (any failing run can be replayed
 
 ## Plan and Deliverables
 
-We will start with LiteLLM, then test vLLM Router, and report any bugs upstream. We will deliver the open-source test system, a results table and a written report.
+We will start with LiteLLM, then test vLLM Router, and report any bugs upstream. We will deliver the specification, the TLA+ model, the open-source test system, a results table and a written report.
