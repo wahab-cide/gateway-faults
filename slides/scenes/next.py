@@ -12,7 +12,7 @@ class NextSlide(Slide):
                 r"Report the findings to both projects",
                 r"Test gateways that resume streams mid-way",
                 r"Add tool-call retries, network faults and more gateways",
-                r"Run the rules in CI for every gateway release",
+                r"Grow the spec, and run it in CI for every gateway release",
             ],
             title, font_size=34, step=0.9,
         )

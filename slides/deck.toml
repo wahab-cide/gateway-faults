@@ -24,24 +24,28 @@ file = "scenes/motivation.py"
 scene = "MotivationSlide"
 
 [[slides]]
+file = "scenes/why_not.py"
+scene = "WhyNotSlide"
+
+[[slides]]
 file = "scenes/rules.py"
 scene = "RulesSlide"
+
+[[slides]]
+file = "scenes/spec.py"
+scene = "SpecSlide"
+
+[[slides]]
+file = "scenes/model.py"
+scene = "ModelSlide"
 
 [[slides]]
 file = "scenes/architecture.py"
 scene = "ArchitectureSlide"
 
 [[slides]]
-file = "scenes/logs.py"
-scene = "LogsSlide"
-
-[[slides]]
 file = "scenes/isolation.py"
 scene = "IsolationSlide"
-
-[[slides]]
-file = "scenes/tokens.py"
-scene = "TokensSlide"
 
 [[slides]]
 file = "scenes/implementation.py"
@@ -52,24 +56,12 @@ file = "scenes/results.py"
 scene = "ResultsSlide"
 
 [[slides]]
-file = "scenes/malformed.py"
-scene = "MalformedSlide"
-
-[[slides]]
-file = "scenes/cancel.py"
-scene = "CancelSlide"
-
-[[slides]]
 file = "scenes/findings.py"
 scene = "FindingsSlide"
 
 [[slides]]
 file = "scenes/fixes.py"
 scene = "FixesSlide"
-
-[[slides]]
-file = "scenes/next.py"
-scene = "NextSlide"
 
 [[slides]]
 file = "scenes/thanks.py"
