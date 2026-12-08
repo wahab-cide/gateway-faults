@@ -7,7 +7,7 @@ import (
 	"github.com/wahab-cide/gateway-faults/internal/event"
 )
 
-// NoDupNoLoss is I1: the text a client receives never repeats or reorders a token
+// NoDupNoLoss is I1, spec sections 1.2-1.5: the text a client receives never repeats or reorders a token
 // position, never contains another request's tokens, and if the stream ends as a
 // success it contains every position exactly once.
 type NoDupNoLoss struct{}

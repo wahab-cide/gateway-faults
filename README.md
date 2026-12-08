@@ -1,6 +1,11 @@
 # gateway-faults
 
-Fault-injection testing of LLM gateways: what happens to a streaming response when the backend fails mid-stream, errors, stalls, or the client cancels. CSCI 339 final project.
+A failure specification for LLM gateways, a conformance suite that tests gateways against it, and results for LiteLLM and vLLM Router. CSCI 339 final project.
+
+- **Specification:** [docs/spec.md](docs/spec.md), LLM Gateway Failure Semantics: what a gateway must do when a stream fails, a client cancels, or a backend misbehaves.
+- **Formal model:** [spec/tla](spec/tla), a TLA+ model of the retry rules, checked with TLC.
+- **Conformance suite:** this Go code; each check enforces a section of the spec.
+- **Results:** [docs/results.md](docs/results.md) and the conformance table in the spec.
 
 ## Scope
 
@@ -31,7 +36,9 @@ Each run is isolated: it starts its own backend, taps and gateway process on fre
 | `internal/mock` | Mock backend and fault rules |
 | `internal/tap` | Recording reverse proxy for one link |
 | `internal/client` | Concurrent streaming clients |
-| `internal/checker` | The invariants |
+| `internal/checker` | The invariants, one per spec section |
+| `docs/spec.md` | The specification |
+| `spec/tla` | TLA+ model of spec Section 1 (`./check.sh`) |
 | `internal/harness` | Isolated runs, parallel campaigns, replay, gateway adapters, scenarios |
 | `cmd/runner` | Command-line entry point |
 | `cmd/mockbackend` | Standalone mock backend for manual testing |

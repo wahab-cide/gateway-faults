@@ -6,7 +6,7 @@ import (
 	"github.com/wahab-cide/gateway-faults/internal/event"
 )
 
-// UsageMatches is I2: the completion_tokens a gateway reports to the client equals the
+// UsageMatches is I2, spec section 2.1: the completion_tokens a gateway reports to the client equals the
 // number of tokens the backend actually generated for that request, summed over every
 // upstream attempt. Requests where no usage was reported are skipped.
 type UsageMatches struct{}

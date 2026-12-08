@@ -7,7 +7,7 @@ import (
 	"github.com/wahab-cide/gateway-faults/internal/event"
 )
 
-// ErrorsUsable is I4: when a request fails, a real client (the official OpenAI Python
+// ErrorsUsable is I4, spec sections 4.1-4.3: when a request fails, a real client (the official OpenAI Python
 // SDK) must be able to tell. Specifically:
 //   - the SDK never reports success for a stream that is missing output;
 //   - a failure surfaces as an OpenAI error type, not a parsing crash;

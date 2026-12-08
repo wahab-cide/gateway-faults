@@ -7,7 +7,7 @@ import (
 	"github.com/wahab-cide/gateway-faults/internal/event"
 )
 
-// CancelPropagates is I3: once a client cancels, the backend stops generating for that
+// CancelPropagates is I3, spec section 3.1 (Bound is B): once a client cancels, the backend stops generating for that
 // request within Bound (it either logs the abort or simply has no tokens after the bound).
 type CancelPropagates struct {
 	Bound time.Duration

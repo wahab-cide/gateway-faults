@@ -1,4 +1,5 @@
-// Package checker evaluates the four invariants over a run's merged event timelines.
+// Package checker is the executable form of docs/spec.md: each invariant checks one
+// section of the spec over a run's merged event timelines.
 package checker
 
 import (
@@ -10,11 +11,20 @@ import (
 // Verdict is the result of one invariant for one request.
 type Verdict struct {
 	Invariant string        `json:"invariant"` // I1..I4
+	Section   string        `json:"section"`   // the spec section it enforces, e.g. "1"
 	Nonce     string        `json:"nonce"`
 	Holds     bool          `json:"holds"`
 	Skipped   bool          `json:"skipped,omitempty"` // invariant does not apply to this request
 	Reason    string        `json:"reason,omitempty"`
 	Evidence  []event.Event `json:"evidence,omitempty"`
+}
+
+// Sections maps each invariant to the spec sections (docs/spec.md) it enforces.
+var Sections = map[string]string{
+	"I1": "1.2-1.5",
+	"I2": "2.1",
+	"I3": "3.1",
+	"I4": "4.1-4.3",
 }
 
 // Invariant checks one property over one request's timeline (events sorted by TS).
@@ -33,7 +43,9 @@ func CheckAll(invs []Invariant, byNonce map[string][]event.Event) []Verdict {
 	var out []Verdict
 	for _, n := range nonces {
 		for _, inv := range invs {
-			out = append(out, inv.Check(n, byNonce[n]))
+			v := inv.Check(n, byNonce[n])
+			v.Section = Sections[v.Invariant]
+			out = append(out, v)
 		}
 	}
 	return out

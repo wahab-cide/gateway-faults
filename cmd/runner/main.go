@@ -21,6 +21,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/wahab-cide/gateway-faults/internal/checker"
 	"github.com/wahab-cide/gateway-faults/internal/harness"
 )
 
@@ -105,7 +106,7 @@ func campaign(gws []string, scs []harness.Scenario, reps, par int, out string) {
 	b, _ := json.MarshalIndent(rows, "", "  ")
 	os.WriteFile(filepath.Join(out, "campaign.json"), b, 0o644)
 
-	fmt.Printf("\n%-12s %-24s %-5s %-12s %-12s %-12s %-12s %s\n", "gateway", "scenario", "runs", "I1 viol/chk", "I2 viol/chk", "I3 viol/chk", "I4 viol/chk", "consistent")
+	fmt.Printf("\n%-12s %-24s %-5s %-12s %-12s %-12s %-12s %s\n", "gateway", "scenario", "runs", "I1 (§1)", "I2 (§2.1)", "I3 (§3.1)", "I4 (§4)", "consistent")
 	for _, r := range rows {
 		runs := fmt.Sprint(r.Runs)
 		if r.Failed > 0 {
@@ -149,7 +150,7 @@ func printReport(r harness.Report) {
 	fmt.Printf("%s on %s %s → %s (SDK: %s)\n", r.Meta.Scenario, r.Meta.Gateway, r.Meta.GatewayVersion, r.Dir, r.Meta.SDK)
 	for _, inv := range []string{"I1", "I2", "I3", "I4"} {
 		if s, ok := r.Summary[inv]; ok {
-			fmt.Printf("  %s: %d violations / %d checked (%d skipped)\n", inv, s.Violations, s.Checked, s.Skipped)
+			fmt.Printf("  %s (spec %s): %d violations / %d checked (%d skipped)\n", inv, checker.Sections[inv], s.Violations, s.Checked, s.Skipped)
 		}
 	}
 	for i, v := range r.Violations() {
@@ -157,7 +158,7 @@ func printReport(r harness.Report) {
 			fmt.Println("  ... see report.json")
 			break
 		}
-		fmt.Printf("  %s %s: %s\n", v.Invariant, v.Nonce, v.Reason)
+		fmt.Printf("  %s (spec %s) %s: %s\n", v.Invariant, v.Section, v.Nonce, v.Reason)
 	}
 }
 
