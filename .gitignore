@@ -3,6 +3,5 @@
 !/runs/.gitkeep
 *.log
 .DS_Store
-mathcqm/
 /spec/tla/.tools/
 /spec/tla/states/
