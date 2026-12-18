@@ -44,6 +44,15 @@ Each run is isolated: it starts its own backend, taps and gateway process on fre
 | `cmd/mockbackend` | Standalone mock backend for manual testing |
 | `scenarios/` | Fault scenarios |
 
+## Docker
+
+vLLM Router is published only as Linux wheels, so on macOS run everything in the provided image, which has both gateways, the OpenAI SDK, Go and Java:
+
+    make image   # docker build -t gf-demo .
+    make shell   # docker run --rm -it -v "$PWD":/gf gf-demo bash; then the commands below, from /gf
+
+Inside, `make demo` runs the whole demo. Each step, with expected output and what it does, is in [USAGE.md](USAGE.md).
+
 ## Build and run
 
     make build      # or: go build -o bin/ ./cmd/...
