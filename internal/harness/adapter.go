@@ -100,10 +100,11 @@ type process struct {
 	// args returns the command line for a gateway listening on port and forwarding to upstream.
 	args func(dir string, port int, upstream string) ([]string, error)
 
-	port int
-	cmd  *exec.Cmd
-	done chan error
-	log  *os.File
+	port    int
+	cmd     *exec.Cmd
+	done    chan struct{} // closed when the process exits
+	waitErr error         // set before done is closed
+	log     *os.File
 }
 
 func (g *process) Name() string    { return g.name }
@@ -133,8 +134,11 @@ func (g *process) Up(_ context.Context, upstream string) (string, error) {
 	if err := g.cmd.Start(); err != nil {
 		return "", err
 	}
-	g.done = make(chan error, 1)
-	go func() { g.done <- g.cmd.Wait() }()
+	g.done = make(chan struct{})
+	go func() {
+		g.waitErr = g.cmd.Wait()
+		close(g.done)
+	}()
 	return fmt.Sprintf("http://127.0.0.1:%d", port), nil
 }
 
@@ -144,8 +148,8 @@ func (g *process) Ready(ctx context.Context) error {
 	url := fmt.Sprintf("http://127.0.0.1:%d%s", g.port, g.readyPath)
 	for {
 		select {
-		case err := <-g.done:
-			return fmt.Errorf("%s exited during startup (%v); see %s", g.name, err, g.log.Name())
+		case <-g.done:
+			return fmt.Errorf("%s exited during startup (%v); see %s", g.name, g.waitErr, g.log.Name())
 		case <-ctx.Done():
 			return fmt.Errorf("%s did not become ready in time", g.name)
 		case <-time.After(500 * time.Millisecond):
