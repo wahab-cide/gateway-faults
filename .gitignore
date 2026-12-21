@@ -1,6 +1,12 @@
 /bin/
 /runs/*
 !/runs/.gitkeep
+# One run from the final campaign, re-checked by `make recorded`.
+!/runs/campaign-20261205-175458/
+/runs/campaign-20261205-175458/*
+!/runs/campaign-20261205-175458/naive-retry/
+/runs/campaign-20261205-175458/naive-retry/*
+!/runs/campaign-20261205-175458/naive-retry/close-mid-stream-175728-5d7676/
 *.log
 .DS_Store
 /spec/tla/.tools/

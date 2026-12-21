@@ -1,0 +1,9 @@
+{
+  "run_id": "close-mid-stream-175728-5d7676",
+  "scenario": "close-mid-stream",
+  "gateway": "naive-retry",
+  "gateway_version": "reference",
+  "sdk": "openai-python 3.62.2",
+  "started": "2026-12-05T17:57:28.522628834-05:00",
+  "finished": "2026-12-05T17:57:34.58744289-05:00"
+}

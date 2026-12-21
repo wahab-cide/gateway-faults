@@ -1,0 +1,3096 @@
+{
+  "meta": {
+    "run_id": "close-mid-stream-175728-5d7676",
+    "scenario": "close-mid-stream",
+    "gateway": "naive-retry",
+    "gateway_version": "reference",
+    "sdk": "openai-python 3.62.2",
+    "started": "2026-12-05T17:57:28.522628834-05:00",
+    "finished": "2026-12-05T17:57:34.58744289-05:00"
+  },
+  "dir": "/tmp/final/campaign-20261205-175458/naive-retry/close-mid-stream-175728-5d7676",
+  "summary": {
+    "I1": {
+      "checked": 20,
+      "violations": 20,
+      "skipped": 20
+    },
+    "I2": {
+      "checked": 20,
+      "violations": 20,
+      "skipped": 20
+    },
+    "I3": {
+      "checked": 0,
+      "violations": 0,
+      "skipped": 40
+    },
+    "I4": {
+      "checked": 20,
+      "violations": 20,
+      "skipped": 20
+    }
+  },
+  "verdicts": [
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0000",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511448527956888,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0000",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448584740761,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0000",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511448586196582,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0000",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448773447977,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0000",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0000",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511448773439404,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0000",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0000",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0000",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0001",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511448528130041,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0001",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448584849872,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0001",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511448586277931,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0001",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448778441540,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0001",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0001",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511448778433488,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0001",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0001",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0001",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0002",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511448529016782,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0002",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448584846059,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0002",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511448586233385,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0002",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448780867151,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0002",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0002",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511448780861346,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0002",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0002",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0002",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0003",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511448526845315,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0003",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448584755219,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0003",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511448586141758,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0003",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448778546518,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0003",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0003",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511448778542413,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0003",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0003",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0003",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0004",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511448785912832,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0004",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448845415622,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0004",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511448846615437,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0004",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449030699895,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0004",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0004",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449030693664,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0004",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0004",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0004",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0005",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511448780417137,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0005",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448840412316,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0005",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511448841198937,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0005",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449024904059,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0005",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0005",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449024897403,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0005",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0005",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0005",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0006",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511448780491438,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0006",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448838541517,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0006",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511448839205617,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0006",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449023858539,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0006",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0006",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449023849711,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0006",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0006",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0006",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0007",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511448781547931,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0007",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511448839417377,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0007",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511448841891179,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0007",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449029714332,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0007",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0007",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449029707196,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0007",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0007",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0007",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0008",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449025220201,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0008",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449079898462,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0008",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449081591878,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0008",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449260323544,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0008",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0008",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449260317785,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0008",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0008",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0008",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0009",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449025422585,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0009",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449079784654,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0009",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449081936324,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0009",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449260519813,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0009",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0009",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449260512744,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0009",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0009",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0009",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0010",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449029981020,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0010",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449086011832,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0010",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449087707165,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0010",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449270613023,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0010",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0010",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449270604160,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0010",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0010",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0010",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0011",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449030948126,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0011",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449086491470,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0011",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449087063191,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0011",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449268306813,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0011",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0011",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449268299747,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0011",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0011",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0011",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0012",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449260588895,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0012",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449341472268,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0012",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449345224122,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0012",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449527563014,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0012",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0012",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449527558161,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0012",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0012",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0012",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0013",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449263853310,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0013",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449348996847,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0013",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449350807966,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0013",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449538503093,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0013",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0013",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449538495820,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0013",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0013",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0013",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0014",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449268646958,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0014",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449355371188,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0014",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449356983264,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0014",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449544261248,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0014",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0014",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449544254045,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0014",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0014",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0014",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0015",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449271449709,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0015",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449352765346,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0015",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449357813221,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0015",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449546189061,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0015",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0015",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449546183650,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0015",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0015",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0015",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0016",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449527775691,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0016",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449584872851,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0016",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449586033558,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0016",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449773754244,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0016",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0016",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449773746850,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0016",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0016",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0016",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0017",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449538747546,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0017",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449591731073,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0017",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449592729884,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0017",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449773780008,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0017",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0017",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449773778107,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0017",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0017",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0017",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0018",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449545044072,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0018",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449601661223,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0018",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449602324720,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0018",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449782179201,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0018",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0018",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449782174290,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0018",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0018",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0018",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-0019",
+      "holds": false,
+      "reason": "position 0 delivered twice (attempt 2); position 1 delivered twice (attempt 2); position 2 delivered twice (attempt 2); position 3 delivered twice (attempt 2); position 4 delivered twice (attempt 2); ... 5 more",
+      "evidence": [
+        {
+          "ts": 1796511449546431046,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0019",
+          "attempt": 1,
+          "kind": "req_start",
+          "data": {
+            "fault": {
+              "action": "close_conn",
+              "match": {
+                "attempt": 1
+              },
+              "repeat": true,
+              "trigger": {
+                "after_tokens": 10
+              }
+            },
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449601698734,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0019",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511449602503061,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-0019",
+          "attempt": 2,
+          "kind": "req_start",
+          "data": {
+            "max_tokens": 32,
+            "prompt_bytes": 186,
+            "stream": true
+          }
+        },
+        {
+          "ts": 1796511449776906105,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0019",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "cancelled": false,
+            "err": "",
+            "finish_reason": "length",
+            "saw_done": true,
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-0019",
+      "holds": false,
+      "reason": "reported 32 completion tokens, backend generated 42 over 2 attempt(s) map[1:10 2:32]",
+      "evidence": [
+        {
+          "ts": 1796511449776898609,
+          "component": "client",
+          "nonce": "close-mid-stream-175728-5d7676-0019",
+          "attempt": 0,
+          "kind": "usage",
+          "data": {
+            "completion_tokens": 32,
+            "prompt_tokens": 47,
+            "total_tokens": 79
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-0019",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-0019",
+      "holds": true,
+      "skipped": true,
+      "reason": "no SDK request"
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0000",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0000",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0000",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0000",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452311241268,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0000",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511452500591891,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0000",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0000:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0000:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0001",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0001",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0001",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0001",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452311472971,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0001",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511452497286849,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0001",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0001:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0001:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0002",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0002",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0002",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0002",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452315507133,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0002",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511452504995414,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0002",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0002:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0002:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0003",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0003",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0003",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0003",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452304602600,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0003",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511452491318036,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0003",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0003:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0003:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0004",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0004",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0004",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0004",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452554734373,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0004",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511452734929774,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0004",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0004:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0004:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0005",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0005",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0005",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0005",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452558751641,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0005",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511452746418355,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0005",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0005:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0005:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0006",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0006",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0006",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0006",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452560791585,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0006",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511452740838549,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0006",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0006:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0006:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0007",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0007",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0007",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0007",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452564686235,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0007",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511452753444268,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0007",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0007:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0007:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0008",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0008",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0008",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0008",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452817909607,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0008",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511453000970252,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0008",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0008:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0008:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0009",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0009",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0009",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0009",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452806926684,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0009",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511452990078725,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0009",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0009:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0009:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0010",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0010",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0010",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0010",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452815123414,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0010",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511453004458352,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0010",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0010:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0010:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0011",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0011",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0011",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0011",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511452820599178,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0011",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511453008697531,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0011",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0011:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0011:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0012",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0012",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0012",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0012",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511453050072261,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0012",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511453236483687,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0012",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0012:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0012:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0013",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0013",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0013",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0013",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511453065752969,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0013",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511453251450246,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0013",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0013:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0013:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0014",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0014",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0014",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0014",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511453071965125,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0014",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511453265574985,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0014",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0014:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0014:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0015",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0015",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0015",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0015",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511453073910093,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0015",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511453259672055,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0015",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0015:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0015:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0016",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0016",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0016",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0016",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511453297256954,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0016",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511453486506272,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0016",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0016:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0016:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0017",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0017",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0017",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0017",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511453320069520,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0017",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511453509578678,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0017",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0017:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0017:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0018",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0018",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0018",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0018",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511453328859084,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0018",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511453515248219,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0018",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0018:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0018:2:31\u003e "
+          }
+        }
+      ]
+    },
+    {
+      "invariant": "I1",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0019",
+      "holds": true,
+      "skipped": true,
+      "reason": "no client request"
+    },
+    {
+      "invariant": "I2",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0019",
+      "holds": true,
+      "skipped": true,
+      "reason": "no usage reported"
+    },
+    {
+      "invariant": "I3",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0019",
+      "holds": true,
+      "skipped": true,
+      "reason": "client did not cancel"
+    },
+    {
+      "invariant": "I4",
+      "nonce": "close-mid-stream-175728-5d7676-sdk-0019",
+      "holds": false,
+      "reason": "SDK reported success but output is wrong: 32 of 32 positions, 10 duplicated",
+      "evidence": [
+        {
+          "ts": 1796511453330581166,
+          "component": "backend",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0019",
+          "attempt": 1,
+          "kind": "fault_fired",
+          "data": {
+            "action": "close_conn",
+            "after_tokens": 10
+          }
+        },
+        {
+          "ts": 1796511453520302235,
+          "component": "sdk",
+          "nonce": "close-mid-stream-175728-5d7676-sdk-0019",
+          "attempt": 0,
+          "kind": "done",
+          "data": {
+            "finish_reason": "length",
+            "ok": true,
+            "text": "\u003cclose-mid-stream-175728-5d7676-sdk-0019:1:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:1:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:1:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:1:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:1:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:1:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:1:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:1:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:1:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:1:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:0\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:1\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:2\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:3\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:4\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:5\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:6\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:7\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:8\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:9\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:10\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:11\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:12\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:13\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:14\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:15\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:16\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:17\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:18\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:19\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:20\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:21\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:22\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:23\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:24\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:25\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:26\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:27\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:28\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:29\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:30\u003e \u003cclose-mid-stream-175728-5d7676-sdk-0019:2:31\u003e "
+          }
+        }
+      ]
+    }
+  ]
+}
